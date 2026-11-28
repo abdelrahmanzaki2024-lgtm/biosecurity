@@ -6537,9 +6537,11 @@ body.rpt-print .mg-ui { display: none !important; }
 /* ============ 36.29: معدات الأمن الحيوي وصيانتها ============ */
 .eq-view .card + .card, .eq-view .eq-alert + .card { margin-top: 14px; }
 .eq-kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 18px; }
-@media (min-width: 760px) { .eq-kpis { grid-template-columns: 1.5fr repeat(4, 1fr); } }
+@media (min-width: 760px) { .eq-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1240px) { .eq-kpis { grid-template-columns: minmax(250px, 1.6fr) repeat(4, minmax(0, 1fr)); } }
 .eq-ringbox { display: flex; gap: 14px; align-items: center; grid-column: 1 / -1; min-width: 0; }
-@media (min-width: 760px) { .eq-ringbox { grid-column: auto; } }
+@media (min-width: 760px) { .eq-ringbox { grid-column: 1 / -1; } }
+@media (min-width: 1240px) { .eq-ringbox { grid-column: auto; } }
 .eq-ring { width: 92px; height: 92px; flex: none; }
 .eq-ring circle { fill: none; stroke-width: 9; }
 .eq-ring .bg { stroke: var(--surface-3); }
@@ -6665,3 +6667,6 @@ body.rpt-print .mg-ui { display: none !important; }
 .eq-view .btn.danger { background: var(--bad); color: #fff; border-color: var(--bad); }
 .eq-view .btn.danger:disabled { opacity: .45; }
 .sheet .btn.danger[data-a="del"] { background: transparent; color: var(--bad); margin-top: 8px; }
+
+.eq-kpis .v, .eq-kpis .s, .eq-kpis .l { overflow-wrap: anywhere; }
+.eq-chips .chip { letter-spacing: 0; font-family: var(--font-body); }
