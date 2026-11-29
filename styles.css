@@ -6832,3 +6832,44 @@ body.rpt-print .mg-ui { display: none !important; }
 .ac-k1 { display: inline-block; unicode-bidi: isolate; }
 .ac-more { margin-top: 10px; }
 @media (max-width: 899px) { .ac-view, .ac-self { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); } }
+/* 36.31 الأكاديمية: مشاهد ثلاثية الأبعاد على ستايل «شريك الدفاع» */
+.ac-3d { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: radial-gradient(120% 90% at 0% 100%, #5a0f1b 0%, #2a0a10 38%, #141417 75%), #141417; }
+.ac-3d img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; transform: scale(1.32); transform-origin: 32% 50%; }
+.ac-3d .ac-3d-fb { display: none; position: absolute; inset: 0; background: #f4f8f6; }
+.ac-3d.fb img, .ac-st-img.fb img { display: none; } .ac-3d.fb .ac-3d-fb, .ac-st-img.fb .ac-3d-fb { display: block; }
+.ac-3d-fb .ac-svg { width: 100%; height: 100%; }
+.ac-player { container-type: inline-size; width: 100%; min-width: 0; }
+.ac-stage2 { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; color: #fff; box-shadow: var(--shadow-lg); isolation: isolate;
+  background: radial-gradient(120% 90% at 0% 100%, #5a0f1b 0%, #2a0a10 38%, #141417 75%), #141417; }
+.ac-stage2::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 6% 10.6%; -webkit-mask-image: radial-gradient(80% 80% at 30% 60%, #000, transparent); mask-image: radial-gradient(80% 80% at 30% 60%, #000, transparent); }
+.ac-st-img { position: absolute; inset: 0; }
+.ac-st-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: drop-shadow(0 18px 26px rgba(0,0,0,.45)); transform-origin: 32% 50%; }
+.ac-st-img .ac-3d-fb { display: none; position: absolute; inset: 8% 40% 8% 3%; border-radius: 14px; overflow: hidden; background: #f4f8f6; }
+.ac-player.playing .ac-st-img img { animation: acKB 18s ease-out forwards; }
+@keyframes acKB { from { transform: scale(1); } to { transform: scale(1.07) translate(-1%, -.5%); } }
+.ac-st-brand { position: absolute; top: 4.2%; right: 3.4%; text-align: right; line-height: 1.15; }
+.ac-st-brand b { display: block; font-weight: 800; font-size: clamp(11px, 1.5cqw, 17px); } .ac-st-brand small { font-size: clamp(9.5px, 1.05cqw, 12.5px); color: #cfc6c8; font-weight: 600; }
+.ac-st-n { position: absolute; top: 5%; left: 4.4%; font-weight: 900; font-size: clamp(10px, 1.2cqw, 15px); opacity: .75; letter-spacing: 1px; }
+.ac-st-txt { position: absolute; right: 4.4%; top: 19%; width: 33%; }
+.ac-st-eb { display: inline-flex; align-items: center; gap: 8px; color: #ff4d63; font-weight: 800; font-size: clamp(10px, 1.2cqw, 15px); animation: acIn .7s .2s both; }
+.ac-st-eb::before { content: ""; width: 22px; height: 3px; background: #c8102e; border-radius: 3px; }
+.ac-st-txt h2 { font-weight: 900; font-size: clamp(16px, 3.1cqw, 40px); line-height: 1.25; margin: .5em 0 .6em; text-wrap: balance; color: #fff; animation: acIn .7s .35s both; }
+.ac-st-pt { display: flex; align-items: flex-start; gap: 10px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: .55em .9em; margin-bottom: .55em; font-size: clamp(11px, 1.3cqw, 16.5px); font-weight: 600; color: #f1eced; line-height: 1.55; animation: acUp .6s both; }
+.ac-st-pt i { flex: none; width: 7px; height: 7px; border-radius: 50%; background: #c8102e; margin-top: .65em; box-shadow: 0 0 0 4px rgba(200,16,46,.22); }
+@keyframes acIn { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
+@keyframes acUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+/* على الشاشة الواسعة العنوان والنقط جوه المشهد؛ تحت المشهد بيفضل الشرح بس */
+@container (min-width: 620px) { .ac-player .ac-cap h3, .ac-player .ac-cap .ac-pts { display: none; } }
+/* على الموبايل: المشهد بيتقص على المجسم، والكلام تحته */
+@container (max-width: 619px) {
+  .ac-stage2 { aspect-ratio: 1.08; }
+  .ac-st-img img { object-position: 5% 50%; }
+  .ac-st-txt { display: none; }
+  .ac-st-img .ac-3d-fb { inset: 14% 5%; }
+}
+.ac-vbtn { margin-top: 8px; }
+.ac-vsheet { padding: 16px; display: grid; gap: 12px; }
+.ac-vhead { display: flex; align-items: center; gap: 10px; } .ac-vhead b { font-size: 1.02rem; }
+.ac-vsheet video { width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; background: #141417; }
+.ac-vact { display: flex; gap: 8px; flex-wrap: wrap; }
+.ac-cthumb .ac-3d { border-radius: 10px; }
