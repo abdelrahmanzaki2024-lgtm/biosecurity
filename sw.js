@@ -1,5 +1,5 @@
 /* عامل الخدمة: تشغيل التطبيق دون إنترنت + استقبال الإشعارات الفورية والقرار منها مباشرة */
-var CACHE = 'bio-v36-31';
+var CACHE = 'bio-v36-31-1';
 var SHELL = ['./', 'index.html', 'reports.html', 'wassalni.html', 'styles.css', 'fonts.css', 'app.js', 'core.js', 'config.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png', 'icons/icon-maskable-192.png', 'icons/icon-maskable-512.png', 'logo.png'];
 importScripts('config.js');
 
@@ -14,7 +14,7 @@ self.addEventListener('fetch', function (e) {
   if (req.method !== 'GET' || /script\.google(usercontent)?\.com|googleapis\.com\/(?!css)|fcm|firebaseinstallations/.test(url.href)) return;
   // ملفات التطبيق: من الشبكة أولاً ثم المحفوظ. المكتبات والخطوط: المحفوظ أولاً
   // 36.31: فيديوهات الأكاديمية بتتشغل من الشبكة مباشرة (طلبات Range)، من غير ما عامل الخدمة يحفظها
-  if (/\/academy\/v\//.test(url.pathname)) return;
+  if (/\.mp4$/i.test(url.pathname)) return;
   var sameOrigin = url.origin === self.location.origin;
   if (sameOrigin) {
     // 36.3 السرعة: ملفات التطبيق (js/css/صور) بتتفتح من المحفوظ على الجهاز فوراً، وفي الخلفية بتتحدّث من الخادم للمرة الجاية.
