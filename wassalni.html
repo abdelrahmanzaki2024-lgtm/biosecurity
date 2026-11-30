@@ -1999,7 +1999,68 @@ html.rsim-on .nav{padding-top:calc(var(--rsh,110px) + 16px + env(safe-area-inset
   var D = { places: [], roads: [], ts: 0, q: '', pos: null, loading: true, err: '' };
   try { var c = JSON.parse(A.lsGet('wsl_places') || 'null'); if (c && c.places) { D.places = c.places; D.roads = c.roads || []; D.ts = c.ts || 0; D.loading = false; } } catch (e) { /* ignore */ }
 
-  function roadsFor(sid, kind) { return sid ? D.roads.filter(function (r) { return r && r.sid === sid && (!kind || (r.kind || 'dirty') === kind); }) : []; }
+  function roadsFor(sid, kind) { return sid ? D.roads.filter(function (r) { return r && r.sid === sid && (!kind || (r.kind || 'dirty') === kind); }).sort(function (a, b) { return (a.from ? 1 : 0) - (b.from ? 1 : 0); }) : []; }
+  /* 36.32: شبكة الطرق. كل الطرق المتسجّلة من نفس النوع (الكلين مع الكلين والديرتي مع الديرتي) بتتربط ببعض عند أي نقطة بتتقابل فيها،
+     فتقدر تروح من أي مكان على الشبكة (مثلاً من محطة 5 لمحطة 13) بأقصر طريق متسجّل، حتى لو الطريقين متسجلين من المبيع. */
+  function netRoute(from, kind, dest) {
+    if (!from || !dest) return null;
+    var src = D.roads.filter(function (r) { return r && (!kind || (r.kind || 'dirty') === kind); });
+    if (!src.length) return null;
+    var P = [], R = [], I = [], E = [], G = {}, CELL = 0.00025, JN = 25, STEP = 10;
+    function key(la, lo) { return Math.floor(la / CELL) + ':' + Math.floor(lo / CELL); }
+    function link(a, b, w) { E[a].push(b, w); E[b].push(a, w); }
+    var destEnd = -1;
+    src.forEach(function (r, ri) {
+      var pts = decPts(r); if (pts.length < 2) return;
+      var prev = -1, pp = null;
+      for (var i = 0; i < pts.length; i++) {
+        var q = { lat: pts[i][0], lng: pts[i][1] };
+        if (pp) {
+          var d = dist(pp, q), n = Math.floor(d / STEP);
+          for (var s2 = 1; s2 <= n; s2++) { var f = s2 / (n + 1), m = { lat: pp.lat + (q.lat - pp.lat) * f, lng: pp.lng + (q.lng - pp.lng) * f }; P.push(m); R.push(ri); I.push(-1); E.push([]); link(prev, P.length - 1, dist(P[prev], m)); prev = P.length - 1; }
+        }
+        P.push(q); R.push(ri); I.push(i); E.push([]);
+        if (prev >= 0) link(prev, P.length - 1, dist(P[prev], q));
+        prev = P.length - 1; pp = q;
+      }
+      if (r === dest) destEnd = prev;
+    });
+    if (destEnd < 0 || !P.length) return null;
+    P.forEach(function (q, i) { var k = key(q.lat, q.lng); (G[k] = G[k] || []).push(i); });
+    P.forEach(function (q, i) {
+      var cy = Math.floor(q.lat / CELL), cx = Math.floor(q.lng / CELL);
+      for (var dy = -1; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++) (G[(cy + dy) + ':' + (cx + dx)] || []).forEach(function (j) {
+        if (j > i && R[j] !== R[i]) { var d = dist(q, P[j]); if (d <= JN) E[i].push(j, d + 4), E[j].push(i, d + 4); }
+      });
+    });
+    var st = -1, sd = Infinity;
+    P.forEach(function (q, i) { var d = dist(from, q); if (d < sd) { sd = d; st = i; } });
+    if (st < 0 || sd > 400) return null;
+    /* Dijkstra بكومة بسيطة */
+    var Dd = new Float64Array(P.length).fill(Infinity), Pv = new Int32Array(P.length).fill(-1), H2 = [[0, st]]; Dd[st] = 0;
+    function push(x) { H2.push(x); var i = H2.length - 1; while (i > 0) { var pa = (i - 1) >> 1; if (H2[pa][0] <= H2[i][0]) break; var t = H2[pa]; H2[pa] = H2[i]; H2[i] = t; i = pa; } }
+    function pop() { var top = H2[0], last = H2.pop(); if (H2.length) { H2[0] = last; var i = 0; for (;;) { var l = 2 * i + 1, rr = l + 1, m = i; if (l < H2.length && H2[l][0] < H2[m][0]) m = l; if (rr < H2.length && H2[rr][0] < H2[m][0]) m = rr; if (m === i) break; var t = H2[m]; H2[m] = H2[i]; H2[i] = t; i = m; } } return top; }
+    while (H2.length) {
+      var c = pop(), u = c[1]; if (c[0] > Dd[u]) continue; if (u === destEnd) break;
+      var e = E[u]; for (var k2 = 0; k2 < e.length; k2 += 2) { var v = e[k2], nd = Dd[u] + e[k2 + 1]; if (nd < Dd[v]) { Dd[v] = nd; Pv[v] = u; push([nd, v]); } }
+    }
+    if (!isFinite(Dd[destEnd])) return null;
+    var path = []; for (var x = destEnd; x >= 0; x = Pv[x]) path.push(x); path.reverse();
+    if (path.length < 2) return null;
+    var pts2 = path.map(function (i) { return [P[i].lat, P[i].lng]; }), marks = [], used = {};
+    path.forEach(function (ni) { used[R[ni]] = 1; });
+    /* علامات الطرق اللي اتمشي عليها (المفارق واللفات والخزانات): كل علامة على أقرب نقطة في المسار لو في حدود 30 متر */
+    Object.keys(used).forEach(function (ri) {
+      var r = src[+ri], rp = decPts(r);
+      (r.marks || []).forEach(function (m) {
+        var q = rp[Math.max(0, Math.min(rp.length - 1, Math.round(+m.i || 0)))]; if (!q) return; q = { lat: q[0], lng: q[1] };
+        var bj = -1, bd = Infinity; for (var j = 0; j < pts2.length; j++) { var dd = dist(q, { lat: pts2[j][0], lng: pts2[j][1] }); if (dd < bd) { bd = dd; bj = j; } }
+        if (bj >= 0 && bd <= 30 && !marks.some(function (x) { return Math.abs(x.i - bj) < 3 && x.k === m.k; })) marks.push({ i: bj, k: m.k, t: m.t });
+      });
+    });
+    marks.sort(function (a, b) { return a.i - b.i; });
+    return { id: 'net-' + (dest.id || ''), sid: dest.sid, kind: dest.kind, name: 'شبكة الطرق: ' + (dest.name || ''), pts: pts2, marks: marks, net: Object.keys(used).length > 1 };
+  }
   /* محطة التسمين ليها طريقين: كلين (من بوابة تطهير الكلين أو المركزية للبوابة الأمامية) وديرتي (من المبيع للبوابة الخلفية) */
   function isStation(p) { return /تسمين|محطة|أمهات|امهات|تربية/.test(String(p.name || '') + ' ' + String(p.type || '')) && p.kind !== 'disinfect' && p.kind !== 'service'; }
   var KIND_T = { clean: 'الطريق الكلين', dirty: 'الطريق الديرتي' };
@@ -2128,7 +2189,11 @@ html.rsim-on .nav{padding-top:calc(var(--rsh,110px) + 16px + env(safe-area-inset
     if (rs.length) { try { var pp = W.C3A.U.polyDec(rs[0].poly), e = pp[pp.length - 1]; if (e) { tg.lat = +e[0]; tg.lng = +e[1]; } } catch (x) { /* ignore */ } }
     var nm = kind ? p.name + ' · ' + (kind === 'clean' ? 'البوابة الأمامية (كلين)' : 'البوابة الخلفية (ديرتي)') : p.name;
     tg.name = nm;
-    A.nav.open({ mode: 'free', title: nm, targets: [tg], roads: rs, hotline: CFG.hotline || '' });
+    /* 36.32: لو إنت على أي طريق متسجّل من نفس النوع، بنحسب أقصر طريق على الشبكة لحد بوابة الوجهة */
+    var net = null;
+    if (rs.length && D.pos) { try { net = netRoute(D.pos, kind || rs[0].kind || '', rs[0]); } catch (x) { net = null; } }
+    if (net && net.net) A.toast('هنوصّلك على شبكة الطرق المتسجّلة لحد ' + p.name, 'ok');
+    A.nav.open({ mode: 'free', title: nm, targets: [tg], roads: net ? [net].concat(rs) : rs, hotline: CFG.hotline || '' });
   }
   H.w_go = function (el) { var p = byId(el.dataset.id); if (p) go(p, el.dataset.k || ''); };
 

@@ -6873,3 +6873,66 @@ body.rpt-print .mg-ui { display: none !important; }
 .ac-vsheet video { width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; background: #141417; }
 .ac-vact { display: flex; gap: 8px; flex-wrap: wrap; }
 .ac-cthumb .ac-3d { border-radius: 10px; }
+
+/* 36.32 استيراد جدول حصر المعدات */
+.eq-imp{display:grid;gap:10px;margin:10px 0}
+.eq-imp-r{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface)}
+.eq-imp-h{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.eq-imp-h b{font-size:15px}.eq-imp-h select{max-width:100%;min-width:0;flex:1 1 200px}
+.eq-imp-k{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.eq-imp-k span{background:var(--surface-2);border-radius:999px;padding:3px 10px;font-size:13px}.eq-imp-k small{opacity:.7;margin-inline-start:6px}
+/* 36.32: شبكة الطرق والوصلات بين المحطات */
+.rd-net { display: flex; gap: 8px; align-items: flex-start; grid-column: 1 / -1; margin: 0; line-height: 1.7; }
+.rd-lk { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 6px 8px; border-radius: 10px; background: var(--surface-2); font-size: .8rem; }
+.rd-lk > span { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; min-width: 0; }
+.rd-via { color: var(--ink-2); font-weight: 700; }
+.rr-nx { display: grid; gap: 8px; padding: 12px; border-radius: 16px; background: rgba(255,255,255,.12); }
+.rr-nx label { font-weight: 800; } .rr-nx select { min-height: 48px; font: inherit; border-radius: 12px; }
+.rr-nx .btn.ghost { color: #fff; }
+.rr-f .rr-next { background: rgba(255,255,255,.16); color: #fff; border-color: rgba(255,255,255,.3); }
+/* 36.32: شيل الأجزاء قبل الطباعة في كل الشاشات */
+.pr-ed { position: fixed; z-index: 120; inset: auto 0 0 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px max(16px, env(safe-area-inset-left, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)); background: var(--surface); border-top: 2px solid #a81323; box-shadow: 0 -8px 24px rgba(0,0,0,.12); }
+.pr-ed > div:first-child { display: grid; gap: 2px; } .pr-ed b { display: inline-flex; align-items: center; gap: 6px; } .pr-ed span { font-size: .84rem; color: var(--muted); }
+.pr-ed .row { gap: 8px; flex-wrap: wrap; }
+body.pr-edit main { padding-bottom: 120px; }
+body.pr-edit main .mg-x { float: none; position: relative; z-index: 2; }
+.pr-tw { display: block; }
+body.pr-go .mg-ui, body.pr-go .mg-ph { display: none !important; }
+@media print { .pr-ed, .mg-ph { display: none !important; } }
+body.pr-edit .pr-sel { position: relative; outline: 2px dashed color-mix(in srgb, #a81323 45%, transparent); outline-offset: 3px; }
+body.pr-edit main .mg-x.pr-abs { position: absolute; top: 8px; left: 8px; z-index: 5; float: none; margin: 0; background: var(--surface); box-shadow: 0 2px 8px rgba(0,0,0,.12); font-size: .8rem; padding: 4px 10px; }
+
+/* 36.32: المناهج العميقة في الأكاديمية */
+.ac-cap.deep { display: grid; gap: 8px; } .ac-cap.deep p { margin: 0; line-height: 1.9; }
+.ac-mod { justify-self: start; font-size: .76rem; font-weight: 800; color: var(--red); background: var(--red-soft); border-radius: 999px; padding: 2px 10px; }
+.ac-keys { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; margin-top: 4px; }
+.ac-keys > div { display: grid; gap: 2px; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); min-width: 0; }
+.ac-keys b { font-size: 1.05rem; font-weight: 900; color: var(--red); line-height: 1.3; overflow-wrap: anywhere; } .ac-keys span { font-size: .78rem; color: var(--muted); line-height: 1.5; }
+.ac-why { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 12px; background: var(--warn-soft); border-inline-start: 4px solid var(--warn); }
+.ac-why > .ico { flex: none; width: 20px; height: 20px; color: var(--warn); margin-top: 2px; } .ac-why > div { display: grid; gap: 2px; min-width: 0; } .ac-why b { font-size: .86rem; } .ac-why span { font-size: .86rem; line-height: 1.7; }
+.ac-why.ok { background: var(--ok-soft); border-color: var(--ok); } .ac-why.ok > .ico { color: var(--ok); } .ac-why.no { background: var(--bad-soft); border-color: var(--bad); } .ac-why.no > .ico { color: var(--bad); }
+.ac-sit { margin: 0; padding: 12px 14px; border-radius: 12px; background: var(--surface-2); line-height: 1.85; font-weight: 600; }
+.ac-case .ac-opt:disabled { cursor: default; } .ac-case .ac-opt.ok { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); } .ac-case .ac-opt.no { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); } .ac-case .ac-opt.dim { opacity: .55; }
+.ac-sub { margin: 0; color: var(--ink-2); font-weight: 700; line-height: 1.8; }
+.ac-syl-top { display: grid; gap: 16px; } @media (min-width: 760px) { .ac-syl-top { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); align-items: center; } }
+.ac-syl-t { display: grid; gap: 8px; min-width: 0; } .ac-syl-t h2 { margin: 0; font-size: 1.35rem; text-wrap: balance; }
+.ac-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
+.ac-facts > div { display: grid; gap: 2px; padding: 8px 10px; border-radius: 10px; background: var(--surface-2); } .ac-facts span { font-size: .72rem; color: var(--muted); font-weight: 700; } .ac-facts b { font-size: .86rem; }
+.ac-main { display: grid; gap: 14px; min-width: 0; } .ac-main > .ac-h3 { margin: 6px 0 -4px; }
+.ac-mcard { display: grid; gap: 8px; }
+.ac-mh { display: flex; gap: 10px; align-items: center; } .ac-mh > div { display: grid; gap: 2px; min-width: 0; }
+.ac-mn { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--red); color: #fff; font-weight: 900; }
+.ac-les { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.ac-les summary { display: flex; gap: 10px; align-items: center; padding: 10px 12px; cursor: pointer; list-style: none; } .ac-les summary::-webkit-details-marker { display: none; }
+.ac-les summary b { flex: 1; min-width: 0; font-size: .92rem; } .ac-les[open] summary { border-bottom: 1px solid var(--line); }
+.ac-ln { flex: none; width: 24px; height: 24px; border-radius: 999px; display: grid; place-items: center; background: var(--surface-3); font-size: .74rem; font-weight: 800; }
+.ac-lbody { display: grid; gap: 10px; padding: 12px 14px; } .ac-lbody p { margin: 0; line-height: 1.9; font-size: .92rem; }
+.ac-sgrid { display: grid; gap: 10px; } @media (min-width: 760px) { .ac-sgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ac-scase { display: grid; gap: 6px; padding: 12px; border-radius: 12px; background: var(--surface-2); align-content: start; } .ac-scase p { margin: 0; line-height: 1.8; }
+.ac-src { display: grid; gap: 8px; } .ac-src > div { display: grid; gap: 2px; padding-bottom: 8px; border-bottom: 1px solid var(--line); } .ac-src > div:last-child { border-bottom: 0; padding-bottom: 0; } .ac-src b { font-size: .84rem; } .ac-src span { color: var(--muted); line-height: 1.7; }
+.ac-plan { min-width: 0; margin-top: 8px; } .ac-plan th { width: 38%; vertical-align: top; } .ac-plan td { font-size: .84rem; line-height: 1.7; }
+.ac-obj li { line-height: 1.8; }
+@media print {
+  .ac-les summary { border-bottom: 1px solid #ccc; } .ac-les { break-inside: avoid; } .ac-mcard { break-inside: auto; }
+  .ac-syl-h .row, .ac-vbtn, .crumb { display: none !important; }
+  .ac-split { display: block; } .ac-side .card, .ac-main .card { margin-bottom: 10px; }
+}
+.ac-csub { color: var(--ink-2); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
