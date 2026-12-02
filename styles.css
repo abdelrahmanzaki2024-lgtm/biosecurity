@@ -6936,3 +6936,20 @@ body.pr-edit main .mg-x.pr-abs { position: absolute; top: 8px; left: 8px; z-inde
   .ac-split { display: block; } .ac-side .card, .ac-main .card { margin-bottom: 10px; }
 }
 .ac-csub { color: var(--ink-2); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* ============ 36.33: أداء المنظومة ============ */
+.pf-card { margin-bottom: 16px; }
+.pf-card .chip.on { background: var(--red); border-color: var(--red); color: #fff; }
+.pf-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.pf-k { border-radius: 16px; padding: 12px 14px; background: var(--surface-2); display: grid; gap: 2px; border-inline-start: 4px solid var(--muted); min-width: 0; }
+.pf-k b { font-size: 1.5rem; line-height: 1.2; }
+.pf-k span { font-weight: 700; font-size: .86rem; }
+.pf-k small { color: var(--muted); font-size: .74rem; }
+.pf-k.t-ok { border-color: var(--ok); } .pf-k.t-ok b { color: var(--ok); }
+.pf-k.t-warn { border-color: var(--warn); } .pf-k.t-warn b { color: var(--warn); }
+.pf-k.t-bad { border-color: var(--bad); } .pf-k.t-bad b { color: var(--bad); }
+.pf-seg { grid-template-columns: repeat(3, 1fr); }
+.pf-seg button { min-height: 42px; font-size: .9rem; }
+.pf-seg button.on { background: var(--surface); color: var(--red); box-shadow: var(--shadow-1); }
+.pf-card td small { display: block; font-size: .72rem; }
+@media (max-width: 640px) { .pf-kpis { grid-template-columns: 1fr 1fr; } }
