@@ -6953,3 +6953,26 @@ body.pr-edit main .mg-x.pr-abs { position: absolute; top: 8px; left: 8px; z-inde
 .pf-seg button.on { background: var(--surface); color: var(--red); box-shadow: var(--shadow-1); }
 .pf-card td small { display: block; font-size: .72rem; }
 @media (max-width: 640px) { .pf-kpis { grid-template-columns: 1fr 1fr; } }
+
+/* ===== 36.34: رقم النسخة جوه التطبيق + المغسلة (وقت 12 ساعة، صور، شغل من غير نت) ===== */
+.nav-ver { margin: 10px 12px 14px; padding: 8px 10px; border-top: 1px solid var(--line); font-size: .74rem; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.nav-ver svg { width: 13px; height: 13px; }
+.ver-line { margin: 10px 0 8px; font-size: .8rem; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.ver-line svg { width: 14px; height: 14px; }
+.ver-line b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.lbl-s { font-size: .86rem; color: var(--ink-2); font-weight: 700; }
+.t12 { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.t12-in { display: inline-flex; align-items: center; gap: 4px; flex-wrap: nowrap; }
+.t12 select { min-width: 0; width: auto; max-width: 4.8em; padding: 9px 6px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; font-weight: 700; font-variant-numeric: tabular-nums; }
+.t12 > b { color: var(--muted); }
+.t12-now { margin-inline-start: 2px; }
+.wa-ph { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.wa-th { position: relative; width: 64px; height: 64px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: var(--surface-2); }
+.wa-th img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.wa-th button { position: absolute; top: 2px; inset-inline-end: 2px; width: 22px; height: 22px; border-radius: 50%; border: 0; background: rgba(0, 0, 0, .62); color: #fff; font-size: 15px; line-height: 22px; cursor: pointer; padding: 0; }
+.wa-phadd { cursor: pointer; }
+.wa-phv { display: grid; gap: 10px; }
+.wa-phv img { width: 100%; max-height: 70vh; object-fit: contain; border-radius: 12px; background: var(--surface-2); }
+.wa-q { margin: 2px 0 0; padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, var(--warn) 14%, transparent); color: var(--ink); display: flex; gap: 6px; align-items: center; }
+.wa-q svg { width: 14px; height: 14px; }
+.wa-qp { font-size: .7rem; }
