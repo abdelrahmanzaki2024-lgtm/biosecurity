@@ -6976,3 +6976,29 @@ body.pr-edit main .mg-x.pr-abs { position: absolute; top: 8px; left: 8px; z-inde
 .wa-q { margin: 2px 0 0; padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, var(--warn) 14%, transparent); color: var(--ink); display: flex; gap: 6px; align-items: center; }
 .wa-q svg { width: 14px; height: 14px; }
 .wa-qp { font-size: .7rem; }
+/* 36.36: إجمالي سيارات المجازر والتجار في يومية المغسلة */
+.wa-tot { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 12px; }
+.wa-tot:empty { display: none; }
+.wa-tk { display: flex; gap: 8px; align-items: center; padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); min-width: 0; }
+.wa-tk.sum { border-color: var(--brand); }
+.wa-tk > div { display: flex; flex-direction: column; min-width: 0; }
+.wa-tk b { font-size: 1.35rem; line-height: 1.1; }
+.wa-tk span { font-size: .78rem; }
+.wa-ti { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: var(--brand-soft); color: var(--brand); flex: none; }
+.wa-ti svg { width: 17px; height: 17px; }
+@media (max-width: 520px) { .wa-tot { grid-template-columns: 1fr 1fr; } .wa-tk.sum { grid-column: 1 / -1; } }
+
+/* 36.36: جدول زيارات شركة المكافحة لأسبوع مقدماً */
+.pc-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin: 0 0 12px; }
+.pc-wd { display: grid; gap: 2px; justify-items: center; text-align: center; border: 1.5px solid var(--line); background: var(--surface); border-radius: 12px; padding: 8px 4px; cursor: pointer; font: inherit; color: var(--ink); min-width: 0; }
+.pc-wd span { font-size: .72rem; color: var(--muted); font-weight: 700; }
+.pc-wd b { font-size: 1rem; font-variant-numeric: tabular-nums; }
+.pc-wd small { font-size: .68rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.pc-wd:hover { border-color: #1e3a8a; }
+.pc-wd.on { border-color: #1e3a8a; background: #1e3a8a; color: #fff; }
+.pc-wd.on span, .pc-wd.on small { color: rgba(255, 255, 255, .85); }
+.pc-wd.dirty { box-shadow: inset 0 -3px 0 var(--warn); }
+.pc-wd.dirty small { color: var(--warn); font-weight: 700; }
+.pc-wd.on.dirty small { color: #fde68a; }
+.pc-sv { gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+@media (max-width: 560px) { .pc-week { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
